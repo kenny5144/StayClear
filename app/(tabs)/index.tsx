@@ -1,6 +1,6 @@
 import { AppleMaps, GoogleMaps } from "expo-maps";
 import React, { useMemo } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 export default function index() {
  
@@ -11,11 +11,13 @@ export default function index() {
 
   return (
     <View style={styles.container}>
-      {Platform.OS === "ios" ? (
+      {/* {Platform.OS === "ios" ? (
         <AppleMaps.View style={styles.map} cameraPosition={camera} />
       ) : (
         <GoogleMaps.View style={styles.map} cameraPosition={camera} />
-      )}
+      )} */}
+      <GoogleMaps.View style={styles.map} cameraPosition={camera} />
+      <AppleMaps.View style={styles.map} cameraPosition={camera} />
     </View>
   );
 }
